@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>🎄 Merry Christmas, 莫国怡 🎄</title>
+<title>🎄 Merry Christmas, MoGuoYi 🎄</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a1130'/%3E%3Cpath d='M50 12 61 39 90 41 68 60 75 88 50 73 25 88 32 60 10 41 39 39Z' fill='%23ffd66b'/%3E%3C/svg%3E" />
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -106,6 +106,21 @@
   }
   @media (max-width: 720px) { .tip { display: none; } }
 
+  /* MoGuoYi 是拉丁字母：手机上收一点字号和字距，保持标题一行、祝福语不压到树顶 */
+  @media (min-width: 320px) and (max-width: 480px) {
+    .hud { padding-left: 12px; padding-right: 12px; }
+    .hud h1 {
+      font-size: clamp(14px, 4.9vw, 22px);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .hud .sub {
+      margin-top: 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+  }
+
   /* ===== Toast ===== */
   .toast {
     position: fixed;
@@ -124,7 +139,11 @@
     pointer-events: none;
     transition: opacity 0.3s, transform 0.3s;
     z-index: 50;
-    white-space: nowrap;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+    line-height: 1.45;
+    white-space: normal;
   }
   .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 </style>
@@ -135,8 +154,8 @@
 <div id="app"></div>
 
 <div class="hud">
-  <h1>🎄 Merry Christmas, 莫国怡 🎄</h1>
-  <p class="sub">愿莫国怡的冬天有暖阳 · 愿莫国怡的圣诞有惊喜</p>
+  <h1>🎄 Merry Christmas, MoGuoYi 🎄</h1>
+  <p class="sub">愿 MoGuoYi 的冬天有暖阳 · 愿 MoGuoYi 的圣诞有惊喜</p>
 </div>
 
 <div class="controls">
@@ -369,7 +388,7 @@ glowSprite.scale.set(7, 7, 1);
 scene.add(glowSprite);
 
 /* =========================================================
-   4.5 树顶“莫国怡”名字光牌
+   4.5 树顶“MoGuoYi”名字光牌
    ========================================================= */
 function makeTextSprite(text, opts = {}) {
   const fontSize = opts.fontSize || 72;
@@ -411,7 +430,7 @@ function makeTextSprite(text, opts = {}) {
   return sprite;
 }
 
-const nameSprite = makeTextSprite('莫国怡', {
+const nameSprite = makeTextSprite('MoGuoYi', {
   fontSize: 76,
   color: '#ffe9a8',
   scale: 0.011
@@ -563,9 +582,9 @@ function createSanta() {
   const armR = makeArm(1);
   const armL = makeArm(-1);
 
-  /* ---- 给莫国怡的小牌子（随右手摆动） ---- */
+  /* ---- 给 MoGuoYi 的小牌子（随右手摆动） ---- */
   const signMat = new THREE.MeshBasicMaterial({
-    map: makeSignTexture('莫国怡'),
+    map: makeSignTexture('MoGuoYi'),
     transparent: true,
     side: THREE.DoubleSide,
     toneMapped: false,
@@ -709,7 +728,7 @@ function createPlaceholderTexture() {
 
   ctx.fillStyle = '#7d8ea8';
   ctx.font = '600 32px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
-  ctx.fillText('🎄 给莫国怡的圣诞祝福 🎄', W / 2, H - pad - 52);
+  ctx.fillText('🎄 给 MoGuoYi 的圣诞祝福 🎄', W / 2, H - pad - 52);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -746,7 +765,7 @@ function createPhotoTexture(img) {
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#5b6b86';
   ctx.font = '600 32px "PingFang SC", "Microsoft YaHei", system-ui, sans-serif';
-  ctx.fillText('🎄 给莫国怡的圣诞祝福 🎄', W / 2, H - pad - 52);
+  ctx.fillText('🎄 给 MoGuoYi 的圣诞祝福 🎄', W / 2, H - pad - 52);
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -916,7 +935,7 @@ dom.addEventListener('click', (e) => {
   const hit = raycaster.intersectObject(star, true);
 
   if (hit.length > 0) {
-    toast('莫国怡，圣诞快乐 🎄');
+    toast('MoGuoYi，圣诞快乐 🎄');
     // 星星小小爆发一下，夜空里再亮起一圈星环
     star.userData.pop = 1;
     fireworks.crownShow();
@@ -1484,7 +1503,7 @@ fireworks.resize();
 window.addEventListener('resize', fireworks.resize);
 
 /* ---- 首次进入的小提示 ---- */
-setTimeout(() => toast('莫国怡，圣诞快乐 🎄 拖动旋转 · 点击树顶星星'), 700);
+setTimeout(() => toast('MoGuoYi，圣诞快乐 🎄 拖动旋转 · 点击树顶星星'), 700);
 </script>
 </body>
 </html>
